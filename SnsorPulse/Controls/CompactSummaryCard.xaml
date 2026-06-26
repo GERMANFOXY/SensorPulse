@@ -1,0 +1,59 @@
+<UserControl x:Class="SnsorPulse.Controls.CompactSummaryCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <Border Background="{StaticResource MetricGroupBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="10"
+            Padding="18,16">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0"
+                       Text="{Binding Title, ElementName=Root}"
+                       Foreground="{Binding AccentBrush, ElementName=Root}"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,14"/>
+
+            <Grid Grid.Row="1" Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="{Binding TempLabel, ElementName=Root}"
+                               Style="{StaticResource StatLabel}" Margin="0,0,0,2"/>
+                    <TextBlock Text="{Binding TempValue, ElementName=Root}"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               FontSize="26" FontWeight="Light"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="{Binding UsageLabel, ElementName=Root}"
+                               Style="{StaticResource StatLabel}" Margin="0,0,0,2"/>
+                    <TextBlock Text="{Binding UsageValue, ElementName=Root}"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               FontSize="26" FontWeight="Light"/>
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="2"
+                    Background="{StaticResource ProgressTrackBrush}"
+                    CornerRadius="4"
+                    Height="5"
+                    Margin="0,0,0,4"
+                    Visibility="{Binding ShowUsageBar, ElementName=Root, Converter={StaticResource BoolToVisibility}}">
+                <Border Background="{Binding AccentBrush, ElementName=Root}"
+                        CornerRadius="4"
+                        HorizontalAlignment="Left"
+                        Width="{Binding UsageBarWidth, ElementName=Root}"/>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

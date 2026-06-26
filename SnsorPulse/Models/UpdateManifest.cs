@@ -1,0 +1,18 @@
+using System.Text.Json.Serialization;
+
+namespace SnsorPulse.Models;
+
+public sealed class UpdateManifest
+{
+    [JsonPropertyName("version")]
+    public string Version { get; set; } = "";
+
+    [JsonPropertyName("downloadUrl")]
+    public string DownloadUrl { get; set; } = "";
+
+    [JsonPropertyName("sha256")]
+    public string Sha256 { get; set; } = "";
+
+    [JsonPropertyName("releaseNotes")]
+    public string ReleaseNotes { get; set; } = "";
+}

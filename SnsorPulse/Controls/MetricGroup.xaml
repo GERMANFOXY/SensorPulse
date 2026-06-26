@@ -1,0 +1,61 @@
+<UserControl x:Class="SnsorPulse.Controls.MetricGroup"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <Border Background="{StaticResource MetricGroupBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="14,12"
+            Margin="0,0,0,8">
+        <StackPanel>
+            <TextBlock Text="{Binding Title, ElementName=Root}"
+                       Foreground="{Binding AccentBrush, ElementName=Root}"
+                       FontSize="12"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,8"/>
+
+            <TextBlock Text="{Binding CurrentValue, ElementName=Root}"
+                       Style="{StaticResource MainValue}"
+                       FontSize="28"
+                       Margin="0,0,0,10"/>
+
+            <Border x:Name="ProgressHost"
+                    Background="{StaticResource ProgressTrackBrush}"
+                    CornerRadius="4"
+                    Height="6"
+                    Margin="0,0,0,8"
+                    Visibility="Collapsed">
+                <Border Background="{Binding AccentBrush, ElementName=Root}"
+                        CornerRadius="4"
+                        HorizontalAlignment="Left"
+                        Width="{Binding ProgressBarWidth, ElementName=Root}"/>
+            </Border>
+
+            <TextBlock Text="{Binding HistoryCaption, ElementName=Root}"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       FontSize="10"
+                       Margin="0,0,0,6"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="{Binding MinLabel, ElementName=Root}" Style="{StaticResource StatLabel}"/>
+                    <TextBlock Text="{Binding MinValue, ElementName=Root}" Style="{StaticResource StatValue}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="{Binding AvgLabel, ElementName=Root}" Style="{StaticResource StatLabel}"/>
+                    <TextBlock Text="{Binding AvgValue, ElementName=Root}" Style="{StaticResource StatValue}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="{Binding MaxLabel, ElementName=Root}" Style="{StaticResource StatLabel}"/>
+                    <TextBlock Text="{Binding MaxValue, ElementName=Root}" Style="{StaticResource StatValue}"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>

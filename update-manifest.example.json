@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "downloadUrl": "SensorPulse.exe",
+  "sha256": "EXAMPLE_HASH_AFTER_PUBLISH",
+  "releaseNotes": "Beispiel-Manifest. Wird von publish.ps1 automatisch erzeugt."
+}

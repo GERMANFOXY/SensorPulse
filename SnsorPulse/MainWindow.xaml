@@ -1,0 +1,324 @@
+﻿<Window x:Class="SnsorPulse.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:SnsorPulse.Controls"
+        Title="SensorPulse"
+        Width="860"
+        Height="720"
+        MinWidth="760"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}"
+        FontFamily="Segoe UI Variable, Segoe UI">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <StackPanel>
+                <TextBlock Text="SensorPulse"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           FontSize="22"
+                           FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding AppSubtitle, Mode=OneWay}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           FontSize="12"
+                           Margin="0,2,0,0"/>
+            </StackPanel>
+            <Border HorizontalAlignment="Right"
+                    Background="{StaticResource MetricGroupBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="14,8"
+                    ToolTip="{Binding FpsHint, Mode=OneWay}">
+                <StackPanel>
+                    <TextBlock Text="{Binding RefreshRateLabel, Mode=OneWay}"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="10"
+                               HorizontalAlignment="Right"/>
+                    <TextBlock HorizontalAlignment="Right"
+                               Foreground="{StaticResource AccentBlueBrush}"
+                               FontSize="24"
+                               FontWeight="Light">
+                        <Run Text="{Binding Fps, Mode=OneWay}"/>
+                        <Run Text=" FPS" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                    </TextBlock>
+                    <TextBlock Text="{Binding FpsHint, Mode=OneWay}"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="9"
+                               TextWrapping="Wrap"
+                               MaxWidth="160"
+                               HorizontalAlignment="Right"
+                               Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Warnung -->
+        <Border Grid.Row="1"
+                Background="#22D29922"
+                BorderBrush="{StaticResource WarningBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12,8"
+                Margin="0,0,0,16"
+                Visibility="{Binding HasSensorWarnings, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding SensorStatusMessage, Mode=OneWay}"
+                       Foreground="{StaticResource WarningBrush}"
+                       FontSize="11"
+                       TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Kategorien -->
+        <TabControl Grid.Row="2"
+                    Style="{StaticResource CategoryTabControl}"
+                    ItemContainerStyle="{StaticResource CategoryTabItem}">
+
+            <!-- Übersicht -->
+            <TabItem Header="{Binding CatOverview, Mode=OneWay}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{Binding CatOverviewHint, Mode=OneWay}" Style="{StaticResource CategoryHint}"/>
+
+                        <controls:CompactSummaryCard Title="{Binding CpuTitle, Mode=OneWay}"
+                            TempLabel="{Binding TemperatureLabel, Mode=OneWay}"
+                            UsageLabel="{Binding UsageLabel, Mode=OneWay}"
+                            TempValue="{Binding CpuTemp, Mode=OneWay}"
+                            UsageValue="{Binding CpuUsage, Mode=OneWay}"
+                            UsageBarWidth="{Binding CpuUsageBar, Converter={StaticResource PercentToWidth}, ConverterParameter=760}"
+                            AccentBrush="{StaticResource AccentBlueBrush}"
+                            Margin="0,0,0,12"/>
+                        <controls:CompactSummaryCard Title="{Binding GpuTitle, Mode=OneWay}"
+                            TempLabel="{Binding TemperatureLabel, Mode=OneWay}"
+                            UsageLabel="{Binding UsageLabel, Mode=OneWay}"
+                            TempValue="{Binding GpuTemp, Mode=OneWay}"
+                            UsageValue="{Binding GpuUsage, Mode=OneWay}"
+                            UsageBarWidth="{Binding GpuUsageBar, Converter={StaticResource PercentToWidth}, ConverterParameter=760}"
+                            AccentBrush="{StaticResource AccentGreenBrush}"
+                            Margin="0,0,0,12"/>
+                        <controls:CompactSummaryCard Title="{Binding RamTitle, Mode=OneWay}"
+                            TempLabel="{Binding TemperatureLabel, Mode=OneWay}"
+                            UsageLabel="{Binding UsageLabel, Mode=OneWay}"
+                            TempValue="{Binding RamTemp, Mode=OneWay}"
+                            UsageValue="{Binding RamUsage, Mode=OneWay}"
+                            UsageBarWidth="{Binding RamUsageBar, Converter={StaticResource PercentToWidth}, ConverterParameter=760}"
+                            AccentBrush="{StaticResource AccentPurpleBrush}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Hardware -->
+            <TabItem Header="{Binding CatHardware, Mode=OneWay}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{Binding CatHardwareHint, Mode=OneWay}" Style="{StaticResource CategoryHint}"/>
+
+                        <TextBlock Text="{Binding CpuTitle, Mode=OneWay}"
+                                   Foreground="{StaticResource AccentBlueBrush}"
+                                   FontSize="13" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <controls:MetricGroup Title="{Binding TemperatureLabel, Mode=OneWay}"
+                            CurrentValue="{Binding CpuTemp, Mode=OneWay}"
+                            MinValue="{Binding CpuTempMin, Mode=OneWay}" AvgValue="{Binding CpuTempAvg, Mode=OneWay}"
+                            MaxValue="{Binding CpuTempMax, Mode=OneWay}"
+                            HistoryCaption="{Binding HistorySinceStart, Mode=OneWay}"
+                            MinLabel="{Binding MinimumLabel, Mode=OneWay}" AvgLabel="{Binding AverageLabel, Mode=OneWay}"
+                            MaxLabel="{Binding MaximumLabel, Mode=OneWay}"
+                            AccentBrush="{StaticResource AccentBlueBrush}"/>
+                        <controls:MetricGroup Title="{Binding UsageLabel, Mode=OneWay}"
+                            CurrentValue="{Binding CpuUsage, Mode=OneWay}"
+                            MinValue="{Binding CpuUsageMin, Mode=OneWay}" AvgValue="{Binding CpuUsageAvg, Mode=OneWay}"
+                            MaxValue="{Binding CpuUsageMax, Mode=OneWay}"
+                            HistoryCaption="{Binding HistorySinceStart, Mode=OneWay}"
+                            MinLabel="{Binding MinimumLabel, Mode=OneWay}" AvgLabel="{Binding AverageLabel, Mode=OneWay}"
+                            MaxLabel="{Binding MaximumLabel, Mode=OneWay}"
+                            AccentBrush="{StaticResource AccentBlueBrush}" ShowProgressBar="True"
+                            ProgressBarWidth="{Binding CpuUsageBar, Converter={StaticResource PercentToWidth}, ConverterParameter=760}"
+                            Margin="0,0,0,20"/>
+
+                        <TextBlock Text="{Binding GpuTitle, Mode=OneWay}"
+                                   Foreground="{StaticResource AccentGreenBrush}"
+                                   FontSize="13" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <controls:MetricGroup Title="{Binding TemperatureLabel, Mode=OneWay}"
+                            CurrentValue="{Binding GpuTemp, Mode=OneWay}"
+                            MinValue="{Binding GpuTempMin, Mode=OneWay}" AvgValue="{Binding GpuTempAvg, Mode=OneWay}"
+                            MaxValue="{Binding GpuTempMax, Mode=OneWay}"
+                            HistoryCaption="{Binding HistorySinceStart, Mode=OneWay}"
+                            MinLabel="{Binding MinimumLabel, Mode=OneWay}" AvgLabel="{Binding AverageLabel, Mode=OneWay}"
+                            MaxLabel="{Binding MaximumLabel, Mode=OneWay}"
+                            AccentBrush="{StaticResource AccentGreenBrush}"/>
+                        <controls:MetricGroup Title="{Binding UsageLabel, Mode=OneWay}"
+                            CurrentValue="{Binding GpuUsage, Mode=OneWay}"
+                            MinValue="{Binding GpuUsageMin, Mode=OneWay}" AvgValue="{Binding GpuUsageAvg, Mode=OneWay}"
+                            MaxValue="{Binding GpuUsageMax, Mode=OneWay}"
+                            HistoryCaption="{Binding HistorySinceStart, Mode=OneWay}"
+                            MinLabel="{Binding MinimumLabel, Mode=OneWay}" AvgLabel="{Binding AverageLabel, Mode=OneWay}"
+                            MaxLabel="{Binding MaximumLabel, Mode=OneWay}"
+                            AccentBrush="{StaticResource AccentGreenBrush}" ShowProgressBar="True"
+                            ProgressBarWidth="{Binding GpuUsageBar, Converter={StaticResource PercentToWidth}, ConverterParameter=760}"
+                            Margin="0,0,0,20"/>
+
+                        <TextBlock Text="{Binding RamTitle, Mode=OneWay}"
+                                   Foreground="{StaticResource AccentPurpleBrush}"
+                                   FontSize="13" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <controls:MetricGroup Title="{Binding UsageLabel, Mode=OneWay}"
+                            CurrentValue="{Binding RamUsage, Mode=OneWay}"
+                            MinValue="{Binding RamUsageMin, Mode=OneWay}" AvgValue="{Binding RamUsageAvg, Mode=OneWay}"
+                            MaxValue="{Binding RamUsageMax, Mode=OneWay}"
+                            HistoryCaption="{Binding HistorySinceStart, Mode=OneWay}"
+                            MinLabel="{Binding MinimumLabel, Mode=OneWay}" AvgLabel="{Binding AverageLabel, Mode=OneWay}"
+                            MaxLabel="{Binding MaximumLabel, Mode=OneWay}"
+                            AccentBrush="{StaticResource AccentPurpleBrush}" ShowProgressBar="True"
+                            ProgressBarWidth="{Binding RamUsageBar, Converter={StaticResource PercentToWidth}, ConverterParameter=760}"/>
+                        <controls:MetricGroup Title="{Binding TemperatureLabel, Mode=OneWay}"
+                            CurrentValue="{Binding RamTemp, Mode=OneWay}"
+                            MinValue="{Binding RamTempMin, Mode=OneWay}" AvgValue="{Binding RamTempAvg, Mode=OneWay}"
+                            MaxValue="{Binding RamTempMax, Mode=OneWay}"
+                            HistoryCaption="{Binding HistorySinceStart, Mode=OneWay}"
+                            MinLabel="{Binding MinimumLabel, Mode=OneWay}" AvgLabel="{Binding AverageLabel, Mode=OneWay}"
+                            MaxLabel="{Binding MaximumLabel, Mode=OneWay}"
+                            AccentBrush="{StaticResource AccentPurpleBrush}"
+                            Visibility="{Binding HasRamTemp, Converter={StaticResource BoolToVisibility}}"/>
+                        <TextBlock Text="{Binding RamTempUnavailable, Mode=OneWay}"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   FontSize="11" Margin="0,8,0,0"
+                                   Visibility="{Binding HasRamTemp, Converter={StaticResource InverseBoolToVisibility}}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- System -->
+            <TabItem Header="{Binding CatSystem, Mode=OneWay}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{Binding CatSystemHint, Mode=OneWay}" Style="{StaticResource CategoryHint}"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="16"
+                                    Visibility="{Binding HasDiskUsage, Converter={StaticResource BoolToVisibility}}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding DiskTitle, Mode=OneWay}"
+                                               Foreground="{StaticResource AccentOrangeBrush}"
+                                               FontWeight="SemiBold" Margin="0,0,0,2"/>
+                                    <TextBlock Text="{Binding DiskDesc, Mode=OneWay}"
+                                               Style="{StaticResource StatLabel}" Margin="0,0,0,8"/>
+                                    <TextBlock Text="{Binding DiskUsage, Mode=OneWay}"
+                                               Style="{StaticResource MainValue}" FontSize="24"/>
+                                    <Border Background="{StaticResource ProgressTrackBrush}"
+                                            CornerRadius="4" Height="5" Margin="0,10,0,0">
+                                        <Border Background="{StaticResource AccentOrangeBrush}"
+                                                CornerRadius="4" HorizontalAlignment="Left"
+                                                Width="{Binding DiskUsageBar, Converter={StaticResource PercentToWidth}, ConverterParameter=220}"/>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="16"
+                                    Visibility="{Binding HasNetwork, Converter={StaticResource BoolToVisibility}}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding NetworkTitle, Mode=OneWay}"
+                                               Foreground="{StaticResource AccentCyanBrush}"
+                                               FontWeight="SemiBold" Margin="0,0,0,2"/>
+                                    <TextBlock Text="{Binding NetworkDesc, Mode=OneWay}"
+                                               Style="{StaticResource StatLabel}" Margin="0,0,0,8"/>
+                                    <TextBlock Margin="0,0,0,4">
+                                        <Run Text="{Binding DownloadLabel, Mode=OneWay}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <Run Text="{Binding NetworkDownload, Mode=OneWay}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold"/>
+                                    </TextBlock>
+                                    <TextBlock>
+                                        <Run Text="{Binding UploadLabel, Mode=OneWay}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <Run Text="{Binding NetworkUpload, Mode=OneWay}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="4" Style="{StaticResource CardBorder}" Padding="16"
+                                    Visibility="{Binding HasFanSpeed, Converter={StaticResource BoolToVisibility}}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding FanTitle, Mode=OneWay}"
+                                               Foreground="{StaticResource AccentBlueBrush}"
+                                               FontWeight="SemiBold" Margin="0,0,0,2"/>
+                                    <TextBlock Text="{Binding FanDesc, Mode=OneWay}"
+                                               Style="{StaticResource StatLabel}" Margin="0,0,0,8"/>
+                                    <TextBlock Text="{Binding FanSpeed, Mode=OneWay}"
+                                               Style="{StaticResource MainValue}" FontSize="24"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <TextBlock Text="{Binding NoSystemSensors, Mode=OneWay}"
+                                   Style="{StaticResource CategoryHint}"
+                                   Margin="0,16,0,0"
+                                   Visibility="{Binding HasAnySystemSensor, Converter={StaticResource InverseBoolToVisibility}}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Verlauf -->
+            <TabItem Header="{Binding CatHistory, Mode=OneWay}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Padding="0,16,4,0">
+                    <StackPanel>
+                        <TextBlock Text="{Binding CatHistoryHint, Mode=OneWay}" Style="{StaticResource CategoryHint}"/>
+
+                        <controls:HistorySection Title="{Binding CpuTitle, Mode=OneWay}"
+                            TempLabel="{Binding TemperatureLabel, Mode=OneWay}"
+                            UsageLabel="{Binding UsageLabel, Mode=OneWay}"
+                            TempValues="{Binding CpuTempChart, Mode=OneWay}"
+                            UsageValues="{Binding CpuUsageChart, Mode=OneWay}"
+                            AccentBrush="{StaticResource AccentBlueBrush}"/>
+
+                        <controls:HistorySection Title="{Binding GpuTitle, Mode=OneWay}"
+                            TempLabel="{Binding TemperatureLabel, Mode=OneWay}"
+                            UsageLabel="{Binding UsageLabel, Mode=OneWay}"
+                            TempValues="{Binding GpuTempChart, Mode=OneWay}"
+                            UsageValues="{Binding GpuUsageChart, Mode=OneWay}"
+                            AccentBrush="{StaticResource AccentGreenBrush}"/>
+
+                        <Border Style="{StaticResource CardBorder}" Padding="18">
+                            <StackPanel>
+                                <TextBlock Text="{Binding RamTitle, Mode=OneWay}"
+                                           Foreground="{StaticResource AccentPurpleBrush}"
+                                           FontSize="14" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                                <controls:SparklineChart Label="{Binding UsageLabel, Mode=OneWay}"
+                                    Values="{Binding RamUsageChart, Mode=OneWay}"
+                                    UnitSuffix="%"
+                                    StrokeBrush="{StaticResource AccentPurpleBrush}"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <!-- Aktionen -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="{Binding SettingsLabel, Mode=OneWay}"
+                    Style="{StaticResource ActionButton}"
+                    Command="{Binding OpenSettingsCommand}" Margin="0,0,8,0"/>
+            <Button Content="{Binding ResetHistoryLabel, Mode=OneWay}"
+                    Style="{StaticResource ActionButton}"
+                    Command="{Binding ResetStatsCommand}"
+                    ToolTip="{Binding ResetHistoryTooltip, Mode=OneWay}"
+                    Margin="0,0,8,0"/>
+            <Button Content="{Binding OverlayButtonText, Mode=OneWay}"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding ToggleOverlayCommand}"
+                    ToolTip="{Binding OverlayTooltip, Mode=OneWay}"/>
+        </StackPanel>
+    </Grid>
+</Window>
