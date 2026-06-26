@@ -66,8 +66,16 @@ try {
     }
 
     Write-Host "Erstelle GitHub Release $tag ..." -ForegroundColor Cyan
-    $existing = gh release view $tag 2>$null
-    if ($LASTEXITCODE -eq 0) {
+    $releaseExists = $false
+    try {
+        gh release view $tag *> $null
+        if ($LASTEXITCODE -eq 0) { $releaseExists = $true }
+    }
+    catch {
+        $releaseExists = $false
+    }
+
+    if ($releaseExists) {
         gh release upload $tag $exePath $manifestPath --clobber
         gh release edit $tag --notes $ReleaseNotes
         Write-Host "Release $tag aktualisiert." -ForegroundColor Green
