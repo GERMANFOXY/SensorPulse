@@ -82,15 +82,29 @@ public partial class MainWindow : Window
 
     private void OpenSettings()
     {
-        var vm = new SettingsViewModel(_settings, _updates);
-        var window = new SettingsWindow(vm) { Owner = this };
-        if (window.ShowDialog() == true)
+        try
         {
-            var handle = new WindowInteropHelper(this).Handle;
-            _hotkey.Register(handle, _settings.Current);
-            _overlay?.ApplySettings();
-            _tray.UpdateLabels();
-            _viewModel.RefreshAfterSettings();
+            var vm = new SettingsViewModel(_settings, _updates);
+            var window = new SettingsWindow(vm);
+            if (IsVisible)
+                window.Owner = this;
+
+            if (window.ShowDialog() == true)
+            {
+                var handle = new WindowInteropHelper(this).Handle;
+                _hotkey.Register(handle, _settings.Current);
+                _overlay?.ApplySettings();
+                _tray.UpdateLabels();
+                _viewModel.RefreshAfterSettings();
+            }
+        }
+        catch (Exception)
+        {
+            System.Windows.MessageBox.Show(
+                L10n.Get("SettingsOpenFailed"),
+                L10n.Get("SettingsTitle"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
         }
     }
 

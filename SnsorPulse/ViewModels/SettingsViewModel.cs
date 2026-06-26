@@ -68,6 +68,7 @@ public sealed class SettingsViewModel : ObservableObject
     public string CheckForUpdatesLabel => L10n.Get("CheckForUpdates");
     public string AppVersionLabel => L10n.Get("AppVersionLabel");
     public string AppVersion => UpdateService.CurrentVersionLabel;
+    public string AppVersionLine => $"{AppVersionLabel}: {AppVersion}";
 
     public string Language
     {
@@ -235,6 +236,7 @@ public sealed class SettingsViewModel : ObservableObject
         OnPropertyChanged(nameof(CheckForUpdatesLabel));
         OnPropertyChanged(nameof(AppVersionLabel));
         OnPropertyChanged(nameof(AppVersion));
+        OnPropertyChanged(nameof(AppVersionLine));
         OnPropertyChanged(nameof(PrivacyText));
     }
 

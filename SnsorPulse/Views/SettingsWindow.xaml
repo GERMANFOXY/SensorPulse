@@ -1,222 +1,116 @@
 <Window x:Class="SnsorPulse.Views.SettingsWindow"
-
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-
         Title="{Binding Title}"
-
         Width="480"
-
         Height="760"
-
         MinWidth="440"
-
         MinHeight="560"
-
         WindowStartupLocation="CenterOwner"
-
         Background="{StaticResource BgBrush}"
-
         FontFamily="Segoe UI Variable, Segoe UI"
-
         ResizeMode="NoResize">
-
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
-
         <StackPanel>
-
             <TextBlock Text="{Binding Title}"
-
                        Foreground="{StaticResource TextPrimaryBrush}"
-
                        FontSize="20"
-
                        FontWeight="SemiBold"
-
                        Margin="0,0,0,20"/>
-
-
 
             <TextBlock Text="{Binding GeneralHeader}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
-
             <TextBlock Text="{Binding GeneralHint}" Style="{StaticResource SettingHint}" Margin="0,0,0,12"/>
-
             <StackPanel Margin="0,0,0,16">
-
                 <TextBlock Text="{Binding LanguageLabel}" Style="{StaticResource StatLabel}" Margin="0,0,0,4"/>
-
                 <ComboBox SelectedValue="{Binding Language}" SelectedValuePath="Tag" Margin="0,0,0,8">
-
                     <ComboBoxItem Content="Deutsch" Tag="de"/>
-
                     <ComboBoxItem Content="English" Tag="en"/>
-
                 </ComboBox>
-
                 <TextBlock Text="{Binding ThemeLabel}" Style="{StaticResource StatLabel}" Margin="0,0,0,4"/>
-
                 <ComboBox SelectedValue="{Binding Theme}" SelectedValuePath="Tag" Margin="0,0,0,8">
-
                     <ComboBoxItem Content="Dunkel / Dark" Tag="dark"/>
-
                     <ComboBoxItem Content="Hell / Light" Tag="light"/>
-
                 </ComboBox>
-
                 <CheckBox Content="{Binding MinimizeToTrayLabel}"
-
-                          ToolTip="{Binding MinimizeToTrayDesc}"
-
-                          IsChecked="{Binding MinimizeToTray}" Margin="0,4"/>
-
+                          IsChecked="{Binding MinimizeToTray}" Margin="0,4">
+                    <CheckBox.ToolTip>
+                        <ToolTip Content="{Binding MinimizeToTrayDesc}"/>
+                    </CheckBox.ToolTip>
+                </CheckBox>
                 <CheckBox Content="{Binding StartWithWindowsLabel}"
-
-                          ToolTip="{Binding StartWithWindowsDesc}"
-
-                          IsChecked="{Binding StartWithWindows}" Margin="0,4"/>
-
+                          IsChecked="{Binding StartWithWindows}" Margin="0,4">
+                    <CheckBox.ToolTip>
+                        <ToolTip Content="{Binding StartWithWindowsDesc}"/>
+                    </CheckBox.ToolTip>
+                </CheckBox>
                 <CheckBox Content="{Binding StartMinimizedLabel}"
-
-                          ToolTip="{Binding StartMinimizedDesc}"
-
-                          IsChecked="{Binding StartMinimized}" Margin="0,4"/>
-
+                          IsChecked="{Binding StartMinimized}" Margin="0,4">
+                    <CheckBox.ToolTip>
+                        <ToolTip Content="{Binding StartMinimizedDesc}"/>
+                    </CheckBox.ToolTip>
+                </CheckBox>
                 <TextBlock Text="{Binding ChartDurationLabel}" Style="{StaticResource StatLabel}" Margin="0,8,0,2"/>
-
                 <TextBlock Text="{Binding ChartDurationDesc}" Style="{StaticResource SettingHint}" Margin="0,0,0,4"/>
-
                 <Slider Minimum="1" Maximum="30" Value="{Binding ChartMinutes}" TickFrequency="1" IsSnapToTickEnabled="True"/>
-
             </StackPanel>
-
-
 
             <TextBlock Text="{Binding OverlayHeader}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
-
             <TextBlock Text="{Binding OverlayHint}" Style="{StaticResource SettingHint}" Margin="0,0,0,12"/>
-
             <StackPanel Margin="0,0,0,16">
-
                 <TextBlock Text="{Binding OverlayOpacityLabel}" Style="{StaticResource StatLabel}"/>
-
                 <Slider Minimum="0.3" Maximum="1" Value="{Binding OverlayOpacity}" Margin="0,0,0,8"/>
-
                 <TextBlock Text="{Binding OverlayFontSizeLabel}" Style="{StaticResource StatLabel}"/>
-
                 <Slider Minimum="14" Maximum="36" Value="{Binding OverlayFontSize}" Margin="0,0,0,8"/>
-
                 <CheckBox Content="{Binding HotkeyEnabledLabel}" IsChecked="{Binding HotkeyEnabled}" Margin="0,4"/>
-
                 <CheckBox Content="{Binding HotkeyCtrlLabel}" IsChecked="{Binding HotkeyCtrl}" Margin="0,4"/>
-
                 <CheckBox Content="{Binding HotkeyShiftLabel}" IsChecked="{Binding HotkeyShift}" Margin="0,4"/>
-
                 <CheckBox Content="{Binding HotkeyAltLabel}" IsChecked="{Binding HotkeyAlt}" Margin="0,4"/>
-
                 <TextBlock Text="{Binding HotkeyKeyLabel}" Style="{StaticResource StatLabel}" Margin="0,8,0,2"/>
-
                 <TextBlock Text="{Binding HotkeyKeyDesc}" Style="{StaticResource SettingHint}" Margin="0,0,0,4"/>
-
                 <TextBox Text="{Binding HotkeyKey, UpdateSourceTrigger=PropertyChanged}" MaxLength="8"/>
-
             </StackPanel>
-
-
 
             <TextBlock Text="{Binding AlertsHeader}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
-
             <TextBlock Text="{Binding AlertsHint}" Style="{StaticResource SettingHint}" Margin="0,0,0,12"/>
-
             <StackPanel Margin="0,0,0,16">
-
                 <CheckBox Content="{Binding AlertsEnabledLabel}" IsChecked="{Binding AlertsEnabled}" Margin="0,4"/>
-
                 <TextBlock Text="{Binding AlertCpuLabel}" Style="{StaticResource StatLabel}" Margin="0,8,0,4"/>
-
                 <Slider Minimum="0" Maximum="100" Value="{Binding AlertCpuTempC}" TickFrequency="5" IsSnapToTickEnabled="True"/>
-
                 <TextBlock Text="{Binding AlertGpuLabel}" Style="{StaticResource StatLabel}" Margin="0,8,0,4"/>
-
                 <Slider Minimum="0" Maximum="100" Value="{Binding AlertGpuTempC}" TickFrequency="5" IsSnapToTickEnabled="True"/>
-
                 <TextBlock Text="{Binding AlertRamLabel}" Style="{StaticResource StatLabel}" Margin="0,8,0,4"/>
-
                 <Slider Minimum="0" Maximum="100" Value="{Binding AlertRamPercent}" TickFrequency="5" IsSnapToTickEnabled="True"/>
-
             </StackPanel>
-
-
 
             <TextBlock Text="{Binding UpdatesHeader}" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
-
             <TextBlock Text="{Binding UpdatesHint}" Style="{StaticResource SettingHint}" Margin="0,0,0,12"/>
-
             <StackPanel Margin="0,0,0,16">
-
-                <TextBlock Style="{StaticResource StatLabel}" Margin="0,0,0,4">
-
-                    <Run Text="{Binding AppVersionLabel}"/>
-
-                    <Run Text=": " Foreground="{StaticResource TextSecondaryBrush}"/>
-
-                    <Run Text="{Binding AppVersion}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold"/>
-
-                </TextBlock>
-
+                <TextBlock Text="{Binding AppVersionLine}" Style="{StaticResource StatLabel}" Margin="0,0,0,4"/>
                 <CheckBox Content="{Binding AutoCheckUpdatesLabel}"
-
                           IsChecked="{Binding AutoCheckUpdates}" Margin="0,4"/>
-
                 <TextBlock Text="{Binding UpdateManifestUrlLabel}" Style="{StaticResource StatLabel}" Margin="0,8,0,2"/>
-
                 <TextBlock Text="{Binding UpdateManifestUrlDesc}" Style="{StaticResource SettingHint}" Margin="0,0,0,4"/>
-
                 <TextBox Text="{Binding UpdateManifestUrl, UpdateSourceTrigger=PropertyChanged}"/>
-
                 <Button Content="{Binding CheckForUpdatesLabel}"
-
                         Style="{StaticResource ActionButton}"
-
                         Command="{Binding CheckUpdatesCommand}"
-
                         HorizontalAlignment="Left"
-
                         Margin="0,12,0,0"/>
-
             </StackPanel>
-
-
 
             <TextBlock Text="{Binding PrivacyHeader}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8"/>
-
             <TextBlock Text="{Binding PrivacyText}"
-
                        Foreground="{StaticResource TextSecondaryBrush}"
-
                        TextWrapping="Wrap"
-
                        FontSize="12"
-
                        Margin="0,0,0,20"/>
 
-
-
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-
                 <Button Content="{Binding CancelLabel}" Style="{StaticResource ActionButton}"
-
                         Command="{Binding CancelCommand}" Margin="0,0,12,0"/>
-
                 <Button Content="{Binding SaveLabel}" Style="{StaticResource PrimaryButton}"
-
                         Command="{Binding SaveCommand}"/>
-
             </StackPanel>
-
         </StackPanel>
-
     </ScrollViewer>
-
 </Window>
-
