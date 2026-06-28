@@ -40,13 +40,25 @@ Optional mit neuer Version:
 .\release.ps1 -Version "1.0.1" -ReleaseNotes "Bugfixes"
 ```
 
-Das Skript baut die EXE, erzeugt `update-manifest.json`, pusht nach GitHub und erstellt ein Release unter [GERMANFOXY/SensorPulse](https://github.com/GERMANFOXY/SensorPulse/releases).
+Das Skript baut die EXE, den **Installer** (`SensorPulse-Setup.exe`), `update-manifest.json`, pusht nach GitHub und erstellt ein Release unter [GERMANFOXY/SensorPulse](https://github.com/GERMANFOXY/SensorPulse/releases).
 
-Nur lokal bauen ohne GitHub:
+Nur lokal bauen:
 
 ```powershell
-.\publish.ps1
+.\publish.ps1              # portable EXE
+.\build-installer.ps1    # EXE + Setup-Installer
 ```
+
+## Installation (Nutzer)
+
+1. **`SensorPulse-Setup.exe`** von GitHub Releases herunterladen
+2. Setup starten (Admin-Rechte erforderlich)
+3. **Installationsordner wählen** (Standard: `C:\Program Files\SensorPulse`)
+4. Optional: Desktop-Verknüpfung, App nach Installation starten
+
+Deinstallation über **Windows → Installierte Apps**. Einstellungen bleiben unter `%AppData%\SensorPulse` erhalten.
+
+Alternativ weiterhin die portable **`SensorPulse.exe`** ohne Installer nutzen.
 
 ## Auto-Updater
 
@@ -54,8 +66,9 @@ Die Manifest-URL ist in `SnsorPulse\Services\UpdateConfig.cs` hinterlegt und zei
 
 ## Hinweise
 
-- Auf AMD Ryzen wird LibreHardwareMonitor **0.9.4** verwendet (neuere Versionen liefern teils 0°C).
-- Windows Defender kann **WinRing0** blockieren — ggf. Ausnahme für den Installationsordner setzen.
+- Auf AMD Ryzen wird **LibreHardwareMonitor 0.9.6** mit **PawnIO** verwendet (Windows blockiert den alten WinRing0-Treiber).
+- **CPU-Temperatur (AMD/Intel):** In der App auf **„PawnIO installieren“** klicken (einmalig) oder manuell von [GitHub](https://github.com/namazso/PawnIO.Setup/releases). Danach SensorPulse neu starten.
+- Windows Defender kann Treiber blockieren — ggf. Ausnahme für den Installationsordner setzen.
 - FPS-Anzeige misst die Desktop-Bildwiederholrate (Compositor), nicht spielinterne FPS.
 - RAM-Temperatur wird nur angezeigt, wenn Sensoren vorhanden sind.
 

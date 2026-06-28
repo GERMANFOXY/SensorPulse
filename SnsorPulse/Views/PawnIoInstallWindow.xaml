@@ -1,0 +1,82 @@
+<Window x:Class="SnsorPulse.Views.PawnIoInstallWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding Title}"
+        Width="460"
+        Height="340"
+        MinWidth="420"
+        MinHeight="300"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BgBrush}"
+        FontFamily="Segoe UI Variable, Segoe UI"
+        ResizeMode="NoResize">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="{Binding Title}"
+                   Foreground="{StaticResource TextPrimaryBrush}"
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,8"/>
+
+        <TextBlock Grid.Row="1"
+                   Text="{Binding StatusText}"
+                   Foreground="{StaticResource AccentBlueBrush}"
+                   FontSize="12"
+                   Margin="0,0,0,12"/>
+
+        <Border Grid.Row="2"
+                Background="{StaticResource MetricGroupBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12"
+                Margin="0,0,0,12">
+            <TextBlock Text="{Binding Description}"
+                       Foreground="{StaticResource TextPrimaryBrush}"
+                       FontSize="12"
+                       TextWrapping="Wrap"/>
+        </Border>
+
+        <ProgressBar Grid.Row="3"
+                     Height="6"
+                     Margin="0,0,0,8"
+                     Minimum="0"
+                     Maximum="100"
+                     Value="{Binding Progress}"
+                     Visibility="{Binding ShowProgress, Converter={StaticResource BoolToVisibility}}"/>
+
+        <TextBlock Grid.Row="4"
+                   Text="{Binding ResultText}"
+                   Foreground="{StaticResource WarningBrush}"
+                   FontSize="11"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,12"
+                   Visibility="{Binding HasResult, Converter={StaticResource BoolToVisibility}}"/>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="{Binding BrowserLabel}"
+                    Style="{StaticResource ActionButton}"
+                    Click="OnBrowserClick"
+                    Margin="0,0,8,0"
+                    Visibility="{Binding ShowBrowser, Converter={StaticResource BoolToVisibility}}"/>
+            <Button Content="{Binding CancelLabel}"
+                    Style="{StaticResource ActionButton}"
+                    Click="OnCancelClick"
+                    Margin="0,0,8,0"
+                    IsEnabled="{Binding CanCancel}"/>
+            <Button Content="{Binding InstallLabel}"
+                    Style="{StaticResource PrimaryButton}"
+                    Click="OnInstallClick"
+                    IsEnabled="{Binding CanInstall}"/>
+        </StackPanel>
+    </Grid>
+</Window>

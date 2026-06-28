@@ -1,4 +1,5 @@
 using LibreHardwareMonitor.Hardware;
+using LibreHardwareMonitor.PawnIo;
 using SnsorPulse.Models;
 
 namespace SnsorPulse.Services;
@@ -32,6 +33,20 @@ public sealed class HardwareMonitorService : IDisposable
     public bool HasDiskUsage { get; private set; }
     public bool HasNetwork { get; private set; }
     public bool HasFanSpeed { get; private set; }
+
+    public static bool IsRunningAsAdmin => Environment.IsPrivilegedProcess;
+    public static bool IsPawnIoInstalled => PawnIo.IsInstalled;
+
+    public string CpuTempIssueKey
+    {
+        get
+        {
+            if (HasCpuTemp) return "";
+            if (!IsRunningAsAdmin) return "SensorCpuTempMissingAdmin";
+            if (!IsPawnIoInstalled) return "SensorCpuTempMissingPawnIO";
+            return "SensorCpuTempMissingDriver";
+        }
+    }
 
     public HardwareMonitorService()
     {

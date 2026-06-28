@@ -34,6 +34,7 @@ public partial class MainWindow : Window
         _viewModel.OverlayToggled += OnOverlayToggled;
         _viewModel.FpsUpdated += OnFpsUpdated;
         _viewModel.OpenSettingsRequested += OpenSettings;
+        _viewModel.InstallPawnIoRequested += OpenPawnIoInstall;
 
         Loaded += OnLoaded;
         Closing += OnClosing;
@@ -79,6 +80,17 @@ public partial class MainWindow : Window
 
     private static string StripUnit(string value) =>
         value.Replace("°C", "", StringComparison.Ordinal).Replace("%", "", StringComparison.Ordinal).Trim();
+
+    private void OpenPawnIoInstall()
+    {
+        var window = new PawnIoInstallWindow(
+            onBeforeInstall: () => _viewModel.ReleaseHardware(),
+            onAfterInstall: () => _viewModel.RestoreHardware())
+        {
+            Owner = IsVisible ? this : null
+        };
+        window.ShowDialog();
+    }
 
     private void OpenSettings()
     {

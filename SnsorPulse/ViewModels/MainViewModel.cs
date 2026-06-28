@@ -9,7 +9,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 {
     private readonly SettingsService _settings;
     private readonly AlertService _alerts;
-    private readonly HardwareMonitorService _hardware;
+    private HardwareMonitorService _hardware;
     private readonly FpsMonitorService _fps;
     private readonly DispatcherTimer _timer;
     private HistoryBuffer _cpuTempHistory;
@@ -37,6 +37,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         ToggleOverlayCommand = new RelayCommand(ToggleOverlay);
         ResetStatsCommand = new RelayCommand(ResetStats);
         OpenSettingsCommand = new RelayCommand(() => OpenSettingsRequested?.Invoke());
+        InstallPawnIoCommand = new RelayCommand(() => InstallPawnIoRequested?.Invoke());
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
         _timer.Tick += OnTick;
@@ -50,10 +51,12 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public RelayCommand ToggleOverlayCommand { get; }
     public RelayCommand ResetStatsCommand { get; }
     public RelayCommand OpenSettingsCommand { get; }
+    public RelayCommand InstallPawnIoCommand { get; }
 
     public event Action<bool>? OverlayToggled;
     public event Action<double>? FpsUpdated;
     public event Action? OpenSettingsRequested;
+    public event Action? InstallPawnIoRequested;
 
     public bool OverlayVisible
     {
@@ -176,13 +179,21 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         get
         {
             var messages = new List<string>();
-            if (!_hardware.HasCpuTemp) messages.Add(L10n.Get("SensorCpuTempMissing"));
+            if (!_hardware.HasCpuTemp)
+            {
+                var key = _hardware.CpuTempIssueKey;
+                messages.Add(string.IsNullOrEmpty(key)
+                    ? L10n.Get("SensorCpuTempMissing")
+                    : L10n.Get(key));
+            }
             if (!_hardware.HasGpuTemp) messages.Add(L10n.Get("SensorGpuTempMissing"));
             return string.Join("  ·  ", messages);
         }
     }
 
     public bool HasSensorWarnings => !_hardware.HasCpuTemp || !_hardware.HasGpuTemp;
+    public bool ShowPawnIoHelp => _hardware.CpuTempIssueKey == "SensorCpuTempMissingPawnIO";
+    public string InstallPawnIoLabel => L10n.Get("InstallPawnIoLabel");
 
     public bool Started { get; private set; }
 
@@ -195,6 +206,20 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     }
 
     public void RefreshAfterSettings() => NotifyAll();
+
+    public void ReleaseHardware()
+    {
+        _timer.Stop();
+        _hardware.Dispose();
+    }
+
+    public void RestoreHardware()
+    {
+        _hardware = new HardwareMonitorService();
+        if (Started)
+            _timer.Start();
+        NotifyAll();
+    }
 
     private void OnTick(object? sender, EventArgs e)
     {
@@ -353,6 +378,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(Fps));
         OnPropertyChanged(nameof(SensorStatusMessage));
         OnPropertyChanged(nameof(HasSensorWarnings));
+        OnPropertyChanged(nameof(ShowPawnIoHelp));
+        OnPropertyChanged(nameof(InstallPawnIoLabel));
 
         NotifyChartProperties();
     }

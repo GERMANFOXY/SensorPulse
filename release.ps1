@@ -30,10 +30,14 @@ if ($Version) {
 
 if (-not $SkipPublish) {
     & (Join-Path $root "publish.ps1") -ReleaseNotes $ReleaseNotes
+    if (Test-Path (Join-Path $root "build-installer.ps1")) {
+        & (Join-Path $root "build-installer.ps1") -SkipPublish
+    }
 }
 
 $version = Get-ProjectVersion
 $tag = "v$version"
+$setupPath = Join-Path $publishDir "SensorPulse-Setup.exe"
 
 if ($SkipGit) {
     Write-Host "Release-Artefakte: $publishDir" -ForegroundColor Green
@@ -76,15 +80,16 @@ try {
     }
 
     if ($releaseExists) {
-        gh release upload $tag $exePath $manifestPath --clobber
+        $assets = @($exePath, $manifestPath)
+        if (Test-Path $setupPath) { $assets += $setupPath }
+        gh release upload $tag $assets --clobber
         gh release edit $tag --notes $ReleaseNotes
         Write-Host "Release $tag aktualisiert." -ForegroundColor Green
     }
     else {
-        gh release create $tag `
-            --title $tag `
-            --notes $ReleaseNotes `
-            $exePath $manifestPath
+        $createArgs = @("release", "create", $tag, "--title", $tag, "--notes", $ReleaseNotes, $exePath, $manifestPath)
+        if (Test-Path $setupPath) { $createArgs += $setupPath }
+        gh release create @createArgs
         Write-Host "Release $tag erstellt." -ForegroundColor Green
     }
 

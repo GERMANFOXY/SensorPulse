@@ -69,10 +69,20 @@
                 Padding="12,8"
                 Margin="0,0,0,16"
                 Visibility="{Binding HasSensorWarnings, Converter={StaticResource BoolToVisibility}}">
-            <TextBlock Text="{Binding SensorStatusMessage, Mode=OneWay}"
-                       Foreground="{StaticResource WarningBrush}"
-                       FontSize="11"
-                       TextWrapping="Wrap"/>
+            <StackPanel>
+                <TextBlock Text="{Binding SensorStatusMessage, Mode=OneWay}"
+                           Foreground="{StaticResource WarningBrush}"
+                           FontSize="11"
+                           TextWrapping="Wrap"/>
+                <Button Content="{Binding InstallPawnIoLabel, Mode=OneWay}"
+                        Style="{StaticResource ActionButton}"
+                        Command="{Binding InstallPawnIoCommand}"
+                        HorizontalAlignment="Left"
+                        Margin="0,8,0,0"
+                        Padding="12,6"
+                        FontSize="12"
+                        Visibility="{Binding ShowPawnIoHelp, Converter={StaticResource BoolToVisibility}}"/>
+            </StackPanel>
         </Border>
 
         <!-- Kategorien -->

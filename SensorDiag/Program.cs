@@ -1,6 +1,11 @@
 using LibreHardwareMonitor.Hardware;
+using LibreHardwareMonitor.PawnIo;
 
 using var writer = new StreamWriter("out.txt");
+
+writer.WriteLine($"Admin: {Environment.IsPrivilegedProcess}");
+writer.WriteLine($"PawnIO installed: {PawnIo.IsInstalled}");
+try { writer.WriteLine($"PawnIO version: {PawnIo.Version}"); } catch { writer.WriteLine("PawnIO version: n/a"); }
 
 var computer = new Computer
 {
@@ -27,8 +32,6 @@ for (var i = 0; i < 5; i++)
     foreach (var hw in computer.Hardware)
         UpdateAll(hw);
 }
-
-writer.WriteLine($"Admin: {Environment.IsPrivilegedProcess}");
 
 foreach (var hw in computer.Hardware)
 {
